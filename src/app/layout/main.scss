@@ -1,0 +1,70 @@
+.sidebar-scroll {
+    padding-top: 5px;
+    overflow: auto;
+    max-height: calc(100vh - 75px);
+    min-height: calc(100vh - 75px);
+}
+
+.sidebar {
+    color: white;
+    background-color: #003fb9;
+    width: 20%;
+}
+
+.sign-out {
+    display: flex;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+    width: 0px;
+}
+
+li {
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 4px;
+    line-height: 17px;
+    margin-bottom: 3px;
+}
+
+ol {
+    list-style-type: none;
+    padding: 0px;
+}
+
+li:hover {
+    background: #004de2;
+}
+
+.li-active {
+    background: #004de2;
+}
+
+.app-content {
+    background-color: #e6e9ee;
+    min-height: calc(100vh);
+    max-height: calc(100vh);
+    overflow-y: auto;
+    padding: 15px 15px 0px 25px;
+    width: 80%;
+}
+
+@media screen and (max-width: 768px) {
+    .sidebar {
+        width: 10%;
+        min-width: 55px;
+    }
+    .app-content {
+        width: 90%;
+    }
+    .sign-out {
+        justify-content: center;
+        margin-left: 0;
+    }
+    li {
+        text-align: center;
+    }
+}

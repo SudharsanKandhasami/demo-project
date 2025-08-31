@@ -1,0 +1,25 @@
+<div class="d-flex">
+    <div class="sidebar">
+        <h6 class="text-center" style="margin-top: 10px;">{{userName}}</h6>
+        <div class="sidebar-scroll">
+            <ol>
+                <li *ngFor="let at of angularTopics;let i=index;" (click)="navigate(at.Path,i,at.Name)"
+                    [ngClass]="{'li-active':showIndex == i}">
+                    <div *ngIf="!isMobileView" style="line-height: 18.5px;">{{at.Name}}</div>
+                    <div *ngIf="isMobileView" [title]="at.Name">
+                        <span [innerHTML]="at?.Content"></span>
+                    </div>
+                </li>
+            </ol>
+        </div>
+        <div class="sign-out" (click)="logout()">
+            <span style="margin-top: -1px;">
+                <i class="fas fa-sign-out-alt"></i>
+            </span>
+            <h6 *ngIf="!isMobileView" style="margin-left: 4px;">Logout</h6>
+        </div>
+    </div>
+    <main class="app-content">
+        <router-outlet></router-outlet>
+    </main>
+</div>
